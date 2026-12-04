@@ -7,8 +7,14 @@ mongoose.set('sanitizeFilter', true);
 
 async function bootstrap() {
   const app = await NestFactory.create(AppModule);
+  // CORS_ORIGIN: 콤마로 구분한 허용 origin 목록 (미설정 시 기존 Vercel 주소)
+  const corsOrigins = process.env.CORS_ORIGIN?.split(',')
+    .map((origin) => origin.trim())
+    .filter(Boolean);
   app.enableCors({
-    origin: 'https://wedding-app-delta.vercel.app',
+    origin: corsOrigins?.length
+      ? corsOrigins
+      : 'https://wedding-app-delta.vercel.app',
     credentials: true,
   });
   const port = process.env.PORT || 8002;

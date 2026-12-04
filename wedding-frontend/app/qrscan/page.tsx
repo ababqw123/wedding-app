@@ -1,10 +1,12 @@
+"use client";
+
 import { Box, Button, CircularProgress, Grid, IconButton, Modal, Typography } from "@mui/material";
 import { useEffect, useRef, useState } from "react";
 import QrScanner from "qr-scanner";
-import { useRouter } from "next/router";
+import { useRouter } from "next/navigation";
 import KeyboardArrowRightIcon from "@mui/icons-material/KeyboardArrowRight";
 import KeyboardArrowLeftIcon from "@mui/icons-material/KeyboardArrowLeft";
-import SnackBarCustom from "@/public/companent/SnackBarCustom";
+import SnackBarCustom from "@/companent/SnackBarCustom";
 
 export default function Qrscan() {
   const router = useRouter();
@@ -237,7 +239,7 @@ export default function Qrscan() {
   );
 }
 
-export const QrOptions = {
+const QrOptions = {
   // 핸드폰의 경우, 외부 카메라인지 셀프카메라인지
   preferredCamera: "environment",
   // 1초당 몇번의 스캔을 할 것인지? ex) 1초에 5번 QR 코드 감지한다.
@@ -247,7 +249,7 @@ export const QrOptions = {
 };
 
 function useInterval(callback: any, delay: any) {
-  const savedCallback = useRef<any>();
+  const savedCallback = useRef<any>(undefined);
   useEffect(() => {
     savedCallback.current = callback;
   }, [callback]);

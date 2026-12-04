@@ -1,6 +1,6 @@
 
 # 빌드 단계
-FROM node:18 AS build
+FROM node:22 AS build
 
 WORKDIR /app
 
@@ -8,7 +8,7 @@ WORKDIR /app
 COPY package.json .
 COPY yarn.lock .
 
-RUN yarn install --production
+RUN yarn install --frozen-lockfile
 
 # 소스 코드 복사
 COPY . .
@@ -17,7 +17,7 @@ COPY . .
 RUN yarn build
 
 # 런타임 단계
-FROM node:18-slim
+FROM node:22-slim
 
 WORKDIR /app
 

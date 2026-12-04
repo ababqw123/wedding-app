@@ -1,5 +1,6 @@
+"use client";
+
 import { Box, Grid, Paper, Table, TableBody, TableCell, TableContainer, TableHead, TableRow } from "@mui/material";
-import { GetServerSideProps, GetStaticPaths } from "next";
 import { useEffect, useState } from "react";
 
 const typoHeadStyle = {
@@ -156,57 +157,3 @@ export default function Customer({
     </>
   );
 }
-// export const getStaticPaths: GetStaticPaths = async (context) => {
-//   try {
-//     const moneyToken: string[] = await (await fetch(`${process.env.NEXT_PUBLIC_SERVER_URL}/company/findAllMoneyToken`)).json();
-//     const paths = moneyToken.map((token) => ({
-//       params: { token },
-//     }));
-
-//     return {
-//       paths,
-//       fallback: false, // fallback이 false이면 존재하지 않는 경로로의 접근은 404 페이지를 반환합니다.
-//     };
-//   } catch (error) {
-//     console.error(error);
-//     return {
-//       paths: [],
-//       fallback: false,
-//     };
-//   }
-// };
-
-export const getServerSideProps: GetServerSideProps = async ({ params }) => {
-  const token = (params?.token as string) || ("" as string);
-  try {
-    const weddingData: {
-      wedding: {
-        _id: string;
-        groomName: string;
-        brideName: string;
-      };
-      congratulatoryMoney: {
-        participant: {
-          _id?: string;
-          name?: string;
-          phone?: string;
-          money?: number;
-          ticket?: number;
-        }[];
-        total: number;
-      };
-    } = await (await fetch(`${process.env.NEXT_PUBLIC_SERVER_URL}/company/congratulatoryMoney/${encodeURIComponent(token)}`)).json();
-    return {
-      props: {
-        weddingData,
-      },
-    };
-  } catch (e) {
-    // console.log(e);
-    return {
-      props: {
-        value: null,
-      },
-    };
-  }
-};

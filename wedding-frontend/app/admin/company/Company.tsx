@@ -1,10 +1,11 @@
-import Appbar from "@/public/companent/Appbar";
+"use client";
+
+import Appbar from "@/companent/Appbar";
 import { Box, Button, Grid, Modal, Table, TableBody, TableCell, TableContainer, TableHead, TableRow, TextField, Typography } from "@mui/material";
 import Paper from "@mui/material/Paper";
 import { tableCellClasses } from "@mui/material/TableCell";
 import { styled } from "@mui/material/styles";
-import { GetServerSideProps } from "next";
-import { useRouter } from "next/router";
+import { useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
 
 const StyledTableCell = styled(TableCell)(({ theme }) => ({
@@ -305,7 +306,7 @@ export default function Company({
                       "Content-Type": "application/json",
                     },
                   });
-                  router.reload();
+                  router.refresh();
                   modalClose();
                 }}
               >
@@ -424,7 +425,7 @@ export default function Company({
                         "Content-Type": "application/json",
                       },
                     });
-                    router.reload();
+                    router.refresh();
                     editModalClose();
                   }}
                 >
@@ -451,7 +452,7 @@ export default function Company({
                           "Content-Type": "application/json",
                         },
                       });
-                      router.reload();
+                      router.refresh();
                       editModalClose();
                     } catch (error) {
                       console.log(error);
@@ -468,21 +469,3 @@ export default function Company({
     </>
   );
 }
-
-export const getServerSideProps: GetServerSideProps = async (context) => {
-  try {
-    const company = await (await fetch(`${process.env.NEXT_PUBLIC_SERVER_URL}/company/getAllCompany`)).json();
-    return {
-      props: {
-        company,
-      },
-    };
-  } catch (e) {
-    console.log(e);
-    return {
-      props: {
-        value: null,
-      },
-    };
-  }
-};

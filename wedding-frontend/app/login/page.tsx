@@ -1,6 +1,8 @@
-import SnackBarCustom from "@/public/companent/SnackBarCustom";
+"use client";
+
+import SnackBarCustom from "@/companent/SnackBarCustom";
 import { Box, Button, Container, Grid, Modal, Tab, Tabs, TextField, Typography } from "@mui/material";
-import { useRouter } from "next/router";
+import { useRouter } from "next/navigation";
 import { useState } from "react";
 
 export default function Login() {

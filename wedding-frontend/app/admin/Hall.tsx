@@ -1,4 +1,6 @@
-import Appbar from "@/public/companent/Appbar";
+"use client";
+
+import Appbar from "@/companent/Appbar";
 import {
   Box,
   Button,
@@ -21,8 +23,7 @@ import {
 import Paper from "@mui/material/Paper";
 import { tableCellClasses } from "@mui/material/TableCell";
 import { styled } from "@mui/material/styles";
-import { GetServerSideProps } from "next";
-import { useRouter } from "next/router";
+import { useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
 
 const StyledTableCell = styled(TableCell)(({ theme }) => ({
@@ -426,7 +427,7 @@ export default function Hall({
                       "Content-Type": "application/json",
                     },
                   });
-                  router.reload();
+                  router.refresh();
                   modalClose();
                 }}
               >
@@ -552,7 +553,7 @@ export default function Hall({
                         "Content-Type": "application/json",
                       },
                     });
-                    router.reload();
+                    router.refresh();
                     editModalClose();
                   }}
                 >
@@ -578,7 +579,7 @@ export default function Hall({
                         "Content-Type": "application/json",
                       },
                     });
-                    router.reload();
+                    router.refresh();
                     editModalClose();
                   }}
                 >
@@ -592,21 +593,3 @@ export default function Hall({
     </>
   );
 }
-
-export const getServerSideProps: GetServerSideProps = async (context) => {
-  try {
-    const company = await (await fetch(`${process.env.NEXT_PUBLIC_SERVER_URL}/company/getAllCompany`)).json();
-    return {
-      props: {
-        company,
-      },
-    };
-  } catch (e) {
-    // console.log(e);
-    return {
-      props: {
-        value: null,
-      },
-    };
-  }
-};

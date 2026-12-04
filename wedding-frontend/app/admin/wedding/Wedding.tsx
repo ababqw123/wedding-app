@@ -1,6 +1,8 @@
-import Appbar from "@/public/companent/Appbar";
-import SnackBarCustom from "@/public/companent/SnackBarCustom";
-import { copyClipboard } from "@/public/companent/copyClipboard";
+"use client";
+
+import Appbar from "@/companent/Appbar";
+import SnackBarCustom from "@/companent/SnackBarCustom";
+import { copyClipboard } from "@/companent/copyClipboard";
 import {
   Box,
   Button,
@@ -23,8 +25,7 @@ import Paper from "@mui/material/Paper";
 import { tableCellClasses } from "@mui/material/TableCell";
 import { styled } from "@mui/material/styles";
 import dayjs, { Dayjs } from "dayjs";
-import { GetServerSideProps } from "next";
-import { useRouter } from "next/router";
+import { useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
 import utc from "dayjs/plugin/utc";
 
@@ -184,7 +185,7 @@ export default function Wedding({
   };
 
   const refreshData = () => {
-    router.replace(router.asPath);
+    router.refresh();
   };
 
   return (
@@ -462,26 +463,3 @@ export default function Wedding({
     </>
   );
 }
-
-export const getServerSideProps: GetServerSideProps = async (context) => {
-  try {
-    const company = await (await fetch(`${process.env.NEXT_PUBLIC_SERVER_URL}/company/getAllCompany`)).json();
-    const wedding = await (await fetch(`${process.env.NEXT_PUBLIC_SERVER_URL}/company/findAllWedding`)).json();
-    const weddingId = await (await fetch(`${process.env.NEXT_PUBLIC_SERVER_URL}/company/findAllWeddingId`)).json();
-
-    return {
-      props: {
-        company,
-        wedding,
-        weddingId,
-      },
-    };
-  } catch (e) {
-    // console.log(e);
-    return {
-      props: {
-        value: null,
-      },
-    };
-  }
-};

@@ -288,8 +288,8 @@ export default function Login() {
                 sx={{
                   width: "45%",
                   height: 45,
-                  backgroundColor: "black",
-                  "&:hover": { backgroundColor: "gray" },
+                  bgcolor: "primary.main",
+                  "&:hover": { bgcolor: "primary.dark" },
                   color: "white",
                   fontSize: 15,
                   mr: 2,
@@ -302,8 +302,8 @@ export default function Login() {
                 sx={{
                   width: "45%",
                   height: 45,
-                  backgroundColor: "black",
-                  "&:hover": { backgroundColor: "gray" },
+                  bgcolor: "primary.main",
+                  "&:hover": { bgcolor: "primary.dark" },
                   color: "white",
                   fontSize: 15,
                 }}

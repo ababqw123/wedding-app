@@ -224,7 +224,7 @@ export default function Hall({
         <Grid width={"100%"} marginTop={2}>
           <TableContainer component={Paper} sx={{ ...TableStyle, marginBottom: 13, width: "80%", margin: "auto" }}>
             <Table stickyHeader>
-              <TableHead sx={{ backgroundColor: "black" }}>
+              <TableHead>
                 <TableRow>
                   <StyledTableCell align="center" sx={typoHeadStyle}>
                     순
@@ -392,8 +392,8 @@ export default function Hall({
                 sx={{
                   width: "45%",
                   height: 45,
-                  backgroundColor: "black",
-                  "&:hover": { backgroundColor: "gray" },
+                  bgcolor: "primary.main",
+                  "&:hover": { bgcolor: "primary.dark" },
                   color: "white",
                   fontSize: 15,
                   mr: 2,
@@ -406,8 +406,8 @@ export default function Hall({
                 sx={{
                   width: "45%",
                   height: 45,
-                  backgroundColor: "black",
-                  "&:hover": { backgroundColor: "gray" },
+                  bgcolor: "primary.main",
+                  "&:hover": { bgcolor: "primary.dark" },
                   color: "white",
                   fontSize: 15,
                 }}
@@ -526,8 +526,8 @@ export default function Hall({
                   sx={{
                     width: "45%",
                     height: 45,
-                    backgroundColor: "black",
-                    "&:hover": { backgroundColor: "gray" },
+                    bgcolor: "primary.main",
+                    "&:hover": { bgcolor: "primary.dark" },
                     color: "white",
                     fontSize: 15,
                     mr: 2,
@@ -540,8 +540,8 @@ export default function Hall({
                   sx={{
                     width: "45%",
                     height: 45,
-                    backgroundColor: "black",
-                    "&:hover": { backgroundColor: "gray" },
+                    bgcolor: "primary.main",
+                    "&:hover": { bgcolor: "primary.dark" },
                     color: "white",
                     fontSize: 15,
                   }}

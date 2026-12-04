@@ -7,15 +7,16 @@ const typoHeadStyle = {
   fontWeight: "bold",
   overflow: "auto",
   whiteSpace: "nowrap",
-  borderRight: "1px solid #e0e0e0",
-  backgroundColor: "#9d9696",
+  borderRight: "1px solid #E9DEDB",
+  backgroundColor: "#352B2E",
+  color: "#FFFFFF",
 };
 
 const typoBodyStyle = {
   overflow: "auto",
   whiteSpace: "nowrap",
-  borderRight: "1px solid #e0e0e0",
-  backgroundColor: "#c3c3c3d1",
+  borderRight: "1px solid #E9DEDB",
+  fontVariantNumeric: "tabular-nums",
 };
 
 export default function Customer({
@@ -67,13 +68,13 @@ export default function Customer({
     <>
       <Grid
         sx={{
-          backgroundColor: "#ffffff",
-          backgroundImage: 'url("https://www.transparenttextures.com/patterns/45-degree-fabric-dark.png")',
+          bgcolor: "background.default",
+          backgroundImage: 'url("/photo/45-degree-fabric-light.png")',
           minHeight: "100vh",
         }}
       >
         <audio autoPlay loop>
-          <source src={"../assets/song.mp3"} />
+          <source src={"/assets/song.mp3"} />
         </audio>
         <Box sx={{ width: "70%", overflow: "hidden", margin: "0 auto" }}>
           <Box
@@ -87,7 +88,10 @@ export default function Customer({
             <Grid
               sx={{
                 marginTop: 10,
-                fontSize: "2rem",
+                fontSize: "1.75rem",
+                fontFamily: '"Gowun Batang", serif',
+                fontWeight: 700,
+                wordBreak: "keep-all",
                 marginBottom: 5,
               }}
             >
@@ -101,7 +105,8 @@ export default function Customer({
             sx={{
               width: "80%",
               margin: "auto",
-              border: "2px solid #e0e0e0",
+              border: "1px solid #E9DEDB",
+              boxShadow: "none",
             }}
           >
             <Table aria-label="simple table">

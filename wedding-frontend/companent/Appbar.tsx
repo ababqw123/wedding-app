@@ -50,9 +50,8 @@ export default function Appbar() {
                   mt: -0.5,
                   mr: 1,
                   display: "flex",
-                  fontFamily: "monospace",
+                  fontFamily: '"Gowun Batang", serif',
                   fontWeight: 700,
-                  letterSpacing: ".3rem",
                   color: "inherit",
                   textDecoration: "none",
                 }}

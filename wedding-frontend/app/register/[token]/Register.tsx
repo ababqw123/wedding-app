@@ -194,9 +194,9 @@ export default function Register({
                 sx={{
                   width: "45%",
                   height: 45,
-                  backgroundColor: "black",
+                  bgcolor: "primary.main",
                   color: "white",
-                  "&:hover": { backgroundColor: "gray" },
+                  "&:hover": { bgcolor: "primary.dark" },
                   fontSize: 15,
                   marginTop: 4,
                 }}
@@ -237,9 +237,9 @@ export default function Register({
               sx={{
                 width: "45%",
                 height: 45,
-                backgroundColor: "black",
+                bgcolor: "primary.main",
                 color: "white",
-                "&:hover": { backgroundColor: "gray" },
+                "&:hover": { bgcolor: "primary.dark" },
                 fontSize: 15,
                 marginTop: 4,
               }}

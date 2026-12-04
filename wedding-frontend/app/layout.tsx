@@ -1,6 +1,7 @@
-import { CssBaseline } from "@mui/material";
+import { CssBaseline, ThemeProvider } from "@mui/material";
 import { AppRouterCacheProvider } from "@mui/material-nextjs/v16-appRouter";
 import type { Metadata, Viewport } from "next";
+import theme from "./theme";
 
 export const metadata: Metadata = {
   title: "Anno's Wedding Kiosk",
@@ -15,22 +16,27 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#000000",
+  themeColor: "#FAF7F5",
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html>
+    <html lang="ko">
       <head>
         <meta httpEquiv="Content-Security-Policy" content="upgrade-insecure-requests" />
-        <link href="https://fonts.googleapis.com/css2?family=Cute+Font&display=swap" rel="stylesheet" />
+        <link rel="preconnect" href="https://fonts.googleapis.com" />
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="" />
+        <link
+          href="https://fonts.googleapis.com/css2?family=Cormorant+Infant:wght@400;500&family=Gowun+Batang:wght@400;700&family=Noto+Sans+KR:wght@400;500;700&display=swap"
+          rel="stylesheet"
+        />
       </head>
       <body>
         <AppRouterCacheProvider>
-          <CssBaseline />
-          <div>
-            <div style={{ fontFamily: '"Cute Font", sans-serif', display: "flex", flexDirection: "column", height: "100vh" }}>{children}</div>
-          </div>
+          <ThemeProvider theme={theme}>
+            <CssBaseline />
+            <div style={{ display: "flex", flexDirection: "column", minHeight: "100vh" }}>{children}</div>
+          </ThemeProvider>
         </AppRouterCacheProvider>
       </body>
     </html>

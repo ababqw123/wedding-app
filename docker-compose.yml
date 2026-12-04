@@ -4,6 +4,8 @@ services:
     image: ababqw123/wedding-backend:255c4c271ab94f1aa227a9b77288e10f2b8be69b
     hostname: wedding-backend
     container_name: wedding-backend
+    env_file:
+      - ./wedding-backend/.env
     ports:
       - 8002:8002
     networks:
